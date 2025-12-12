@@ -419,26 +419,6 @@ function addNewStudent(studentData) {
 }
 
 /**
- * Update sequential numbering efficiently
- */
-function updateSequentialNumbering(sheet) {
-  const lastRow = sheet.getLastRow();
-  if (lastRow < 2) return;
-
-  // Get all names to count valid students
-  const nameColumn = sheet.getRange(2, 2, lastRow - 1, 1).getValues();
-  let studentNumber = 1;
-
-  for (let i = 0; i < nameColumn.length; i++) {
-    const name = nameColumn[i][0];
-    if (name && name.toString().trim() !== '') {
-      sheet.getRange(i + 2, 1).setValue(studentNumber);
-      studentNumber++;
-    }
-  }
-}
-
-/**
  * Update student data
  */
 function updateStudentData(studentData) {
@@ -543,9 +523,6 @@ function saveGrades(gradeData, type) {
     if (currentStudents.length !== gradeData.length) {
       throw new Error('Data tidak sinkron. Silakan refresh halaman.');
     }
-
-    // Prepare data map for bulk update
-    const updates = [];
 
     gradeData.forEach((student, index) => {
       const currentStudent = currentStudents[index];

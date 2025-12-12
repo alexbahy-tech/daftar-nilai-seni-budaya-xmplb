@@ -657,7 +657,7 @@
             }
             
             $('#deleteConfirmText').text('Anda akan menghapus SEMUA nilai formatif, sumatif, dan nilai akhir semester untuk semua siswa. Tindakan ini tidak dapat dibatalkan. Lanjutkan?');
-            $('#deleteConfirmButton').off('click').on('click', function() {
+            $('#confirmDeleteButton').off('click').on('click', function() {
                 resetAllGrades();
                 $('#deleteConfirmModal').modal('hide');
             });
